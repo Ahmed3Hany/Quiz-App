@@ -13,7 +13,7 @@ public final class LoginFrame extends JFrame {
         root.setOpaque(false);
         JPanel c = Theme.card();
         c.setLayout(new GridBagLayout());
-        c.setPreferredSize(new Dimension(400, 450));
+        c.setPreferredSize(new Dimension(470, 540));
         GridBagConstraints g = new GridBagConstraints();
         g.gridx = 0; g.weightx = 1; g.fill = GridBagConstraints.HORIZONTAL;
         JLabel t = Theme.label(staff ? "Instructor sign in" : "Student sign in", 27, true, Theme.NAVY);
@@ -77,6 +77,6 @@ public final class LoginFrame extends JFrame {
         scroll.getVerticalScrollBar().setUnitIncrement(18);
         root.add(scroll);
         add(root);
-        Theme.fitAndCenter(this, 540, 510);
+        Theme.fitAndCenter(this, 620, 640);
     }
 }

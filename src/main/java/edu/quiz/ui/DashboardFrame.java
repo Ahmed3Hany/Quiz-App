@@ -46,6 +46,7 @@ public final class DashboardFrame extends JFrame {
         }
         body.add(content);
         add(body, BorderLayout.CENTER);
-        Theme.fitAndCenter(this, 1000, 680);
+        if (user.role().equals("Instructor")) Theme.fitAndCenter(this, 1080, 740);
+        else Theme.fitAndCenter(this, 1000, 680);
     }
 }

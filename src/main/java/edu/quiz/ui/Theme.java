@@ -20,8 +20,10 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 import javax.swing.WindowConstants;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
@@ -29,6 +31,7 @@ import javax.swing.border.LineBorder;
 public final class Theme {
     public static final String FONT_FAMILY = "Segoe UI";
     public static final int CONTROL_HEIGHT = 42;
+    public static final int FILTER_WIDTH = 190;
     public static final Font BODY_FONT = new Font(FONT_FAMILY, Font.PLAIN, 14);
     public static final Font CONTROL_FONT = new Font(FONT_FAMILY, Font.PLAIN, 14);
     public static final Font BUTTON_FONT = new Font(FONT_FAMILY, Font.BOLD, 14);
@@ -107,6 +110,17 @@ public final class Theme {
         return f;
     }
 
+    /** Consistent compact width for dashboard filter dropdowns. */
+    public static <T> JComboBox<T> filterCombo(JComboBox<T> combo) {
+        combo.putClientProperty("quiz.filterCombo", Boolean.TRUE);
+        combo.setFont(CONTROL_FONT);
+        combo.setBorder(controlBorder());
+        combo.setPreferredSize(new Dimension(FILTER_WIDTH, CONTROL_HEIGHT));
+        combo.setMinimumSize(new Dimension(150, CONTROL_HEIGHT));
+        combo.setMaximumSize(new Dimension(FILTER_WIDTH, CONTROL_HEIGHT));
+        return combo;
+    }
+
     public static JPasswordField password() {
         JPasswordField f = new JPasswordField(22);
         f.setFont(CONTROL_FONT);
@@ -142,10 +156,31 @@ public final class Theme {
             table.setSelectionForeground(INK);
             table.getTableHeader().setFont(TABLE_HEADER_FONT);
             table.getTableHeader().setPreferredSize(new Dimension(1, 36));
+            DefaultTableCellRenderer paddedCell = new DefaultTableCellRenderer() {
+                @Override
+                public java.awt.Component getTableCellRendererComponent(JTable owner, Object value,
+                        boolean selected, boolean focused, int row, int column) {
+                    java.awt.Component cell = super.getTableCellRendererComponent(
+                            owner, value, selected, focused, row, column);
+                    setBorder(new EmptyBorder(0, 6, 0, 4));
+                    return cell;
+                }
+            };
+            paddedCell.setHorizontalAlignment(SwingConstants.LEFT);
+            table.setDefaultRenderer(Object.class, paddedCell);
+            for (int column = 0; column < table.getColumnModel().getColumnCount(); column++)
+                table.getColumnModel().getColumn(column).setCellRenderer(paddedCell);
         } else if (component instanceof JComboBox<?> combo) {
             combo.setFont(CONTROL_FONT);
             combo.setBorder(controlBorder());
-            setHeight(combo, CONTROL_HEIGHT);
+            if (Boolean.TRUE.equals(combo.getClientProperty("quiz.filterCombo"))) {
+                combo.setPreferredSize(new Dimension(FILTER_WIDTH, CONTROL_HEIGHT));
+                combo.setMaximumSize(new Dimension(FILTER_WIDTH, CONTROL_HEIGHT));
+            } else {
+                Dimension preferred = combo.getPreferredSize();
+                int width = Math.max(220, Math.min(300, preferred.width));
+                combo.setPreferredSize(new Dimension(width, CONTROL_HEIGHT));
+            }
         } else if (component instanceof JSpinner spinner) {
             spinner.setFont(CONTROL_FONT);
             spinner.setBorder(new LineBorder(new Color(210, 220, 231), 1, true));
@@ -170,6 +205,14 @@ public final class Theme {
     private static void setHeight(JComponent component, int height) {
         Dimension preferred = component.getPreferredSize();
         if (preferred != null) component.setPreferredSize(new Dimension(preferred.width, height));
+    }
+
+    /** Slightly enlarge instructor create/edit dialogs and add form padding. */
+    public static void styleDialogForm(JPanel form, int minimumWidth) {
+        styleTree(form);
+        form.setBorder(new EmptyBorder(12, 14, 12, 14));
+        Dimension preferred = form.getPreferredSize();
+        form.setPreferredSize(new Dimension(Math.max(minimumWidth, preferred.width + 28), preferred.height + 24));
     }
 
     private static CompoundBorder controlBorder() {

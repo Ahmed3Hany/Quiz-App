@@ -77,6 +77,7 @@ public final class InstructorManagementPanel extends JPanel {
 
         ExamsView() {
             super("ID", "Title", "Subject", "Duration (min)", "Start", "End", "Total marks", "Status", "Shuffle");
+            Theme.filterCombo(yearFilter);
             JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
             filters.setOpaque(false);
             filters.add(Theme.label("Academic year", 13, true, Theme.INK));
@@ -161,7 +162,7 @@ public final class InstructorManagementPanel extends JPanel {
             addField(form, g, "Status", status);
             addField(form, g, "Question shuffle", shuffle);
 
-            Theme.styleTree(form);
+            Theme.styleDialogForm(form, 650);
             if (JOptionPane.showConfirmDialog(this, new JScrollPane(form), id == null ? "Create exam" : "Edit exam",
                     JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return;
             try {
@@ -199,6 +200,7 @@ public final class InstructorManagementPanel extends JPanel {
 
         QuestionsView() {
             super("ID", "Subject", "Exam", "Order", "Question", "Type", "Marks");
+            Theme.filterCombo(examFilter);
             JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
             filters.setOpaque(false);
             filters.add(Theme.label("Subject / exam", 13, true, Theme.INK));
@@ -277,7 +279,7 @@ public final class InstructorManagementPanel extends JPanel {
             addField(form, g, "Question type", type);
             addField(form, g, "Marks", marks);
             addField(form, g, "Question text (max 255)", new JScrollPane(text));
-            Theme.styleTree(form);
+            Theme.styleDialogForm(form, 630);
             if (JOptionPane.showConfirmDialog(this, new JScrollPane(form), id == null ? "Add question" : "Edit question",
                     JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return;
             try {
@@ -308,6 +310,8 @@ public final class InstructorManagementPanel extends JPanel {
 
         OptionsView() {
             super("ID", "Question", "Option text", "Correct");
+            Theme.filterCombo(examFilter);
+            Theme.filterCombo(questionFilter);
             JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
             filters.setOpaque(false);
             filters.add(Theme.label("Subject / exam", 13, true, Theme.INK));
@@ -399,7 +403,7 @@ public final class InstructorManagementPanel extends JPanel {
             addField(form, g, "Question", question);
             addField(form, g, "Option text (max 500)", new JScrollPane(text));
             addField(form, g, "Correct", correct);
-            Theme.styleTree(form);
+            Theme.styleDialogForm(form, 630);
             if (JOptionPane.showConfirmDialog(this, new JScrollPane(form), id == null ? "Add answer option" : "Edit answer option",
                     JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return;
             try {

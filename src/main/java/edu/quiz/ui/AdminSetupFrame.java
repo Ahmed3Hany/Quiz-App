@@ -12,6 +12,7 @@ public final class AdminSetupFrame extends JFrame {
         Theme.frame(this);
         JPanel card = Theme.card();
         card.setLayout(new GridBagLayout());
+        card.setPreferredSize(new Dimension(580, 600));
         GridBagConstraints g = new GridBagConstraints();
         g.gridx=0; g.gridy=0; g.weightx=1; g.fill=GridBagConstraints.HORIZONTAL; g.insets=new Insets(7,8,7,8);
         card.add(Theme.label("Create administrator account",25,true,Theme.NAVY),g);
@@ -43,6 +44,6 @@ public final class AdminSetupFrame extends JFrame {
         JScrollPane scroll = new JScrollPane(card);
         scroll.getVerticalScrollBar().setUnitIncrement(18);
         add(scroll);
-        Theme.fitAndCenter(this, 600, 620);
+        Theme.fitAndCenter(this, 700, 680);
     }
 }

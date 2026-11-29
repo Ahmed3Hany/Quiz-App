@@ -53,6 +53,9 @@ public final class AdminManagementPanel extends JPanel {
             hasDepartmentFilter = "TB_Instructors".equals(entity.table());
             hasInstructorFilter = "TB_Doctors_Subjects".equals(entity.table());
             if (hasSubjectFilters || hasDepartmentFilter || hasInstructorFilter) {
+                Theme.filterCombo(departmentFilter);
+                Theme.filterCombo(yearFilter);
+                Theme.filterCombo(instructorFilter);
                 JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 2));
                 filters.setOpaque(false);
                 if (hasSubjectFilters) {

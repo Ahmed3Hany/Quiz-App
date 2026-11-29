@@ -12,6 +12,7 @@ public final class RegistrationFrame extends JFrame {
         Theme.frame(this);
         JPanel card = Theme.card();
         card.setLayout(new GridBagLayout());
+        card.setPreferredSize(new Dimension(590, 800));
         GridBagConstraints g = new GridBagConstraints();
         g.insets = new Insets(5, 7, 5, 7);
         g.fill = GridBagConstraints.HORIZONTAL;
@@ -110,7 +111,7 @@ public final class RegistrationFrame extends JFrame {
         JScrollPane scroll = new JScrollPane(card);
         scroll.getVerticalScrollBar().setUnitIncrement(18);
         add(scroll);
-        Theme.fitAndCenter(this, 620, 700);
+        Theme.fitAndCenter(this, 720, 820);
     }
 
     private record Choice(int id, String name) {

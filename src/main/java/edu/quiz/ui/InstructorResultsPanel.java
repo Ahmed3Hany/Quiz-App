@@ -40,6 +40,11 @@ public final class InstructorResultsPanel extends JPanel {
         super(new BorderLayout(8, 8));
         this.instructorId = instructorId;
         setOpaque(false);
+        Theme.filterCombo(outcome);
+        Theme.filterCombo(subject);
+        Theme.filterCombo(exam);
+        Theme.filterCombo(year);
+        Theme.filterCombo(grade);
         JPanel filters = new JPanel(new GridLayout(2, 3, 10, 8));
         filters.setOpaque(false);
         filters.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 0, 4, 0));
@@ -49,9 +54,13 @@ public final class InstructorResultsPanel extends JPanel {
         filters.add(filterCell("Academic year", year));
         filters.add(filterCell("Grade", grade));
         var refresh = Theme.button("Refresh results", false);
-        JPanel refreshCell = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        JPanel refreshCell = new JPanel(new BorderLayout(0, 3));
         refreshCell.setOpaque(false);
-        refreshCell.add(refresh);
+        refreshCell.add(Theme.label(" ", 13, true, Theme.INK), BorderLayout.NORTH);
+        JPanel refreshButtonRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        refreshButtonRow.setOpaque(false);
+        refreshButtonRow.add(refresh);
+        refreshCell.add(refreshButtonRow, BorderLayout.CENTER);
         filters.add(refreshCell);
         add(filters, BorderLayout.NORTH);
 
@@ -87,7 +96,7 @@ public final class InstructorResultsPanel extends JPanel {
     private JPanel filterCell(String label, java.awt.Component control) {
         JPanel cell = new JPanel(new BorderLayout(0, 3));
         cell.setOpaque(false);
-        JLabel title = Theme.label(label, 12, true, Theme.MUTED);
+        JLabel title = Theme.label(label, 13, true, Theme.INK);
         cell.add(title, BorderLayout.NORTH);
         cell.add(control, BorderLayout.CENTER);
         return cell;

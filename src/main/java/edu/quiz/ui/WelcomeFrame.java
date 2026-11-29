@@ -19,7 +19,7 @@ public final class WelcomeFrame extends JFrame {
     center.setOpaque(false);
     JPanel card = Theme.card();
     card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-    card.setPreferredSize(new Dimension(460, 370));
+    card.setPreferredSize(new Dimension(520, 420));
     JLabel eyebrow = Theme.label("ASSESSMENT PORTAL", 12, true, Theme.BLUE);
     eyebrow.setAlignmentX(.5f);
     JLabel title = Theme.label("Welcome", 34, true, Theme.NAVY);
@@ -37,7 +37,7 @@ public final class WelcomeFrame extends JFrame {
     JButton admin = Theme.button("Administrator Login", false);
     JButton setupAdmin = Theme.button("Set up Admin Account", false);
     for (JButton b : new JButton[]{student,staff,admin,setupAdmin}) {
-      b.setAlignmentX(.5f); b.setMaximumSize(new Dimension(330,42)); card.add(b); card.add(Box.createVerticalStrut(6));
+      b.setAlignmentX(.5f); b.setMaximumSize(new Dimension(370,42)); card.add(b); card.add(Box.createVerticalStrut(6));
     }
     try { if (new AdminAccountStore().isConfigured()) setupAdmin.setVisible(false); }
     catch (Exception ignored) { setupAdmin.setVisible(false); }
@@ -62,6 +62,6 @@ public final class WelcomeFrame extends JFrame {
     foot.setHorizontalAlignment(SwingConstants.CENTER);
     foot.setBorder(BorderFactory.createEmptyBorder(4, 10, 12, 10));
     add(foot, BorderLayout.SOUTH);
-    Theme.fitAndCenter(this, 540, 470);
+    Theme.fitAndCenter(this, 640, 540);
   }
 }

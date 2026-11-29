@@ -12,7 +12,7 @@ public final class AdminLoginFrame extends JFrame {
         super("Administrator Login");
         Theme.frame(this);
         JPanel root=new JPanel(new GridBagLayout()); root.setOpaque(false);
-        JPanel card=Theme.card(); card.setLayout(new GridBagLayout()); card.setPreferredSize(new Dimension(400,390));
+        JPanel card=Theme.card(); card.setLayout(new GridBagLayout()); card.setPreferredSize(new Dimension(470,440));
         GridBagConstraints g=new GridBagConstraints(); g.gridx=0; g.weightx=1; g.fill=GridBagConstraints.HORIZONTAL;
         JLabel title=Theme.label("Administrator sign in",26,true,Theme.NAVY); title.setHorizontalAlignment(SwingConstants.CENTER);
         g.gridy=0; g.insets=new Insets(0,0,7,0); card.add(title,g);
@@ -33,6 +33,6 @@ public final class AdminLoginFrame extends JFrame {
         scroll.getViewport().setOpaque(false);
         scroll.getVerticalScrollBar().setUnitIncrement(18);
         root.add(scroll); add(root);
-        Theme.fitAndCenter(this, 530, 470);
+        Theme.fitAndCenter(this, 620, 550);
     }
 }
