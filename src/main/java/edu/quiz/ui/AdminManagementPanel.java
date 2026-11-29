@@ -17,6 +17,7 @@ public final class AdminManagementPanel extends JPanel {
         JTabbedPane tabs = new JTabbedPane();
         tabs.setFont(new Font("Segoe UI", Font.BOLD, 13));
         for (var entity : dao.entities()) tabs.addTab(entity.label(), new EntityView(entity));
+        tabs.addTab("Admin Accounts", new AdminAccountsPanel());
         add(tabs);
     }
 
