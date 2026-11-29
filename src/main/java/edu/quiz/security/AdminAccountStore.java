@@ -26,6 +26,15 @@ public final class AdminAccountStore {
         return read().getProperty("email", "");
     }
 
+    /**
+     * Compatibility shim for older source copies that still contain AdminSetupFrame.
+     * Self-service administrator provisioning is intentionally disabled.
+     */
+    @Deprecated
+    public synchronized void create(String name, String email, char[] password) throws IOException {
+        throw new IllegalStateException("Administrator setup is disabled. Provision the administrator before deployment.");
+    }
+
     public synchronized boolean verify(String email, char[] password) throws IOException {
         Properties p = read();
         String expectedEmail = p.getProperty("email", "");
