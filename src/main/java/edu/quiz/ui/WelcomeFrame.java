@@ -2,7 +2,6 @@ package edu.quiz.ui;
 
 import javax.swing.*;
 import java.awt.*;
-import edu.quiz.security.AdminAccountStore;
 
 public final class WelcomeFrame extends JFrame {
   public WelcomeFrame() {
@@ -35,12 +34,9 @@ public final class WelcomeFrame extends JFrame {
     JButton student = Theme.button("Student Login", true);
     JButton staff = Theme.button("Instructor Login", false);
     JButton admin = Theme.button("Administrator Login", false);
-    JButton setupAdmin = Theme.button("Set up Admin Account", false);
-    for (JButton b : new JButton[]{student,staff,admin,setupAdmin}) {
+    for (JButton b : new JButton[]{student,staff,admin}) {
       b.setAlignmentX(.5f); b.setMaximumSize(new Dimension(370,42)); card.add(b); card.add(Box.createVerticalStrut(6));
     }
-    try { if (new AdminAccountStore().isConfigured()) setupAdmin.setVisible(false); }
-    catch (Exception ignored) { setupAdmin.setVisible(false); }
     student.addActionListener(e -> {
       new LoginFrame(false).setVisible(true);
       dispose();
@@ -50,7 +46,6 @@ public final class WelcomeFrame extends JFrame {
       dispose();
     });
     admin.addActionListener(e -> { new AdminLoginFrame().setVisible(true); dispose(); });
-    setupAdmin.addActionListener(e -> { new AdminSetupFrame().setVisible(true); dispose(); });
     center.add(card);
     JScrollPane centerScroll = new JScrollPane(center, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
         JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);

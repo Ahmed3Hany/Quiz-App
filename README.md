@@ -27,7 +27,9 @@ Student sign-up stores a salted PBKDF2-HMAC-SHA256 password hash in the existing
 
 The application checks duplicates before saving: faculty name; department name within its faculty; subject name within its department; instructor email; and student code and email. These checks stay in application logic so the ERD and Access schema remain unchanged.
 
-The ERD has no Admin entity or role field. To keep the Access schema unchanged, the first-run **Set up Admin Account** action stores one local administrator identity in `config/admin.properties`, outside the database. Its password is stored as a salted PBKDF2-HMAC-SHA256 hash. After setup, the first-run setup button is hidden; admin signs in through **Administrator Login**. The local administrator can manage Faculty, Department, Subject, Instructor, and Instructor Subject assignments. Keep `config/admin.properties` with the project when moving it; deleting that file resets the local admin setup. Do not commit that file to source control.
+The ERD has no Admin entity or role field. The application has no user-facing Admin setup or self-registration path. Admin login requires an administrator identity provisioned in `config/admin.properties` before deployment; when the file is absent, Admin login is denied. Copy that file only as part of a trusted installation and keep it out of source control. Its password is stored as a salted PBKDF2-HMAC-SHA256 hash. The local administrator can manage Faculty, Department, Subject, Instructor, and Instructor Subject assignments.
+
+Security boundary: this is a desktop application using a local Access file. Anyone who can modify the client or open/write the `.accdb` file can bypass client-side role checks or inspect database contents. Hiding Admin setup prevents ordinary users from creating an Admin through the app, but it cannot secure a database distributed to untrusted computers. For student-facing deployment where exams and roles must remain protected, place authentication and database access behind a trusted server and distribute the Swing client without the Access file.
 
 ## Modules and current scope
 
