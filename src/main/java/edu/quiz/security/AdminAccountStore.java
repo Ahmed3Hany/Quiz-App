@@ -66,6 +66,42 @@ public final class AdminAccountStore {
         write(properties);
     }
 
+    public synchronized void updateAdmin(String currentEmail, String name, String newEmail,
+            char[] newPassword) throws IOException {
+        if (name == null || name.isBlank() || newEmail == null || newEmail.isBlank())
+            throw new IllegalArgumentException("Enter an administrator name and email.");
+        List<StoredAccount> accounts = storedAccounts(read());
+        int selected = findAccount(accounts, currentEmail);
+        if (selected < 0) throw new IllegalArgumentException("This administrator account no longer exists.");
+        String normalizedEmail = newEmail.trim().toLowerCase(java.util.Locale.ROOT);
+        for (int i = 0; i < accounts.size(); i++) {
+            if (i != selected && normalizedEmail.equalsIgnoreCase(accounts.get(i).email()))
+                throw new IllegalArgumentException("An administrator with this email already exists.");
+        }
+        String hash = accounts.get(selected).passwordHash();
+        if (newPassword != null && newPassword.length > 0) {
+            if (newPassword.length < 12)
+                throw new IllegalArgumentException("Use a password with at least 12 characters, or leave it blank to keep the current password.");
+            hash = Passwords.hash(newPassword);
+        }
+        accounts.set(selected, new StoredAccount(name.trim(), normalizedEmail, hash));
+        Properties properties = read();
+        replaceAccounts(properties, accounts);
+        write(properties);
+    }
+
+    public synchronized void deleteAdmin(String email) throws IOException {
+        List<StoredAccount> accounts = storedAccounts(read());
+        int selected = findAccount(accounts, email);
+        if (selected < 0) throw new IllegalArgumentException("This administrator account no longer exists.");
+        if (accounts.size() <= 1)
+            throw new IllegalStateException("The last administrator account cannot be deleted.");
+        accounts.remove(selected);
+        Properties properties = read();
+        replaceAccounts(properties, accounts);
+        write(properties);
+    }
+
     public synchronized List<Account> accounts() throws IOException {
         return storedAccounts(read()).stream().map(a -> new Account(a.name(), a.email())).toList();
     }
@@ -114,6 +150,34 @@ public final class AdminAccountStore {
                 accounts.add(new StoredAccount(properties.getProperty(prefix + "name", "Administrator"), email, hash));
         }
         return accounts;
+    }
+
+    private static int findAccount(List<StoredAccount> accounts, String email) {
+        if (email == null) return -1;
+        for (int i = 0; i < accounts.size(); i++)
+            if (email.trim().equalsIgnoreCase(accounts.get(i).email())) return i;
+        return -1;
+    }
+
+    private void replaceAccounts(Properties properties, List<StoredAccount> accounts) {
+        properties.remove("name");
+        properties.remove("email");
+        properties.remove("passwordHash");
+        properties.remove("account.count");
+        properties.keySet().removeIf(key -> key.toString().startsWith("account."));
+        StoredAccount primary = accounts.get(0);
+        properties.setProperty("name", primary.name());
+        properties.setProperty("email", primary.email());
+        properties.setProperty("passwordHash", primary.passwordHash());
+        int additionalCount = accounts.size() - 1;
+        properties.setProperty("account.count", Integer.toString(additionalCount));
+        for (int i = 1; i < accounts.size(); i++) {
+            StoredAccount account = accounts.get(i);
+            String prefix = "account." + i + ".";
+            properties.setProperty(prefix + "name", account.name());
+            properties.setProperty(prefix + "email", account.email());
+            properties.setProperty(prefix + "passwordHash", account.passwordHash());
+        }
     }
 
     private void write(Properties properties) throws IOException {

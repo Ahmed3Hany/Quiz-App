@@ -11,13 +11,17 @@ public final class AdminManagementPanel extends JPanel {
     private final AdminManagementDao dao = new AdminManagementDao();
 
     public AdminManagementPanel() {
+        this(null);
+    }
+
+    public AdminManagementPanel(String administratorEmail) {
         super(new BorderLayout());
         setBackground(Theme.BG);
         setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
         JTabbedPane tabs = new JTabbedPane();
         tabs.setFont(new Font("Segoe UI", Font.BOLD, 13));
         for (var entity : dao.entities()) tabs.addTab(entity.label(), new EntityView(entity));
-        tabs.addTab("Admin Accounts", new AdminAccountsPanel());
+        tabs.addTab("Admin Accounts", new AdminAccountsPanel(administratorEmail));
         add(tabs);
     }
 

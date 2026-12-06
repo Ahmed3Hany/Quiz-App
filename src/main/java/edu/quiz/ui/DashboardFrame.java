@@ -6,6 +6,10 @@ import java.awt.*;
 
 public final class DashboardFrame extends JFrame {
     public DashboardFrame(AuthDao.User user) {
+        this(user, null);
+    }
+
+    public DashboardFrame(AuthDao.User user, String administratorEmail) {
         super("Quiz Application | " + user.role());
         Theme.frame(this);
         setLayout(new BorderLayout());
@@ -39,7 +43,7 @@ public final class DashboardFrame extends JFrame {
             content.add(Theme.label("Administration", 19, true, Theme.NAVY), BorderLayout.NORTH);
             JLabel note = Theme.label("Manage the entities defined by the database schema.", 14, false, Theme.MUTED);
             content.add(note, BorderLayout.SOUTH);
-            content.add(new AdminManagementPanel(), BorderLayout.CENTER);
+            content.add(new AdminManagementPanel(administratorEmail), BorderLayout.CENTER);
         } else {
             content.add(Theme.label("Instructor workspace", 19, true, Theme.NAVY), BorderLayout.NORTH);
             content.add(new InstructorManagementPanel(user.id()), BorderLayout.CENTER);
