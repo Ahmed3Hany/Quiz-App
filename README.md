@@ -8,6 +8,10 @@ The Arabic discussion guide is available at [`docs/Quiz_Application_Documentatio
 
 The matching English guide is available at [`docs/Quiz_Application_Documentation_EN.docx`](docs/Quiz_Application_Documentation_EN.docx).
 
+The project discussion presentation is available at [`presentation/Quiz_Application_Presentation_AR_Final.pptx`](presentation/Quiz_Application_Presentation_AR_Final.pptx).
+
+The English discussion presentation is available at [`presentation/Quiz_Application_Presentation_EN_Final.pptx`](presentation/Quiz_Application_Presentation_EN_Final.pptx). Its interface previews are recreated from the running application UI; replace them with raw screenshots if exact screen captures are required.
+
 ## Open and run
 
 1. Open this folder in NetBeans with **File → Open Project**. NetBeans can open the Maven `pom.xml` directly.
