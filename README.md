@@ -2,6 +2,10 @@
 
 NetBeans ready Java Swing starter project and an empty Microsoft Access database for the supplied ERD.
 
+## Project documentation
+
+The Arabic discussion guide is available at [`docs/Quiz_Application_Documentation_AR.docx`](docs/Quiz_Application_Documentation_AR.docx). It explains the application flow, source packages and key classes, database tables and relationships, security choices, exam timing and grading, setup steps, a presentation walkthrough, and likely discussion questions. It also calls out the later academic-year schema change and the local Access security limitation.
+
 ## Open and run
 
 1. Open this folder in NetBeans with **File → Open Project**. NetBeans can open the Maven `pom.xml` directly.
